@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baraka Divin | Civil Engineering Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--primary-color:#ffcf40;
+--dark-bg:#0d0d0d;
+--glass-bg: rgba(255, 255, 255, 0.05); /* Feature 1: Glassmorphism base */
+--danger: #ff4d4d;
+--accent-blue: #00e5ff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+/* Feature 8: Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Feature 2: Custom Gold Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: var(--primary-color); border-radius: 10px; }
+
+/* Feature: Scroll Progress Bar */
+#scrollProgress {
+  position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-blue));
+  z-index: 2001; transition: 0.2s;
+}
+
+body{
+font-family:'Montserrat',sans-serif;
+color:white;
+overflow-x:hidden;
+background:#000;
+}
+
+/* MOVING SKYLINE WALLPAPER */
+body::before{
+content:"";
+position:fixed;
+top:0;left:0;
+width:200%;
+height:100%;
+background:
+linear-gradient(rgba(0,0,0,0.85),rgba(0,0,0,0.9)),
+url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=2070');
+background-size:cover;
+background-repeat:repeat-x;
+animation:moveSkyline 60s linear infinite;
+z-index:-1;
+}
+
+/* Feature 7: Particle Overlay (Subtle) */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-image: radial-gradient(var(--primary-color) 0.5px, transparent 0.5px);
+  background-size: 50px 50px;
+  opacity: 0.1;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Feature: Blueprint Particles */
+.blueprint-bg {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background-image: 
+    linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+  background-size: 100px 100px;
+  z-index: -1;
+}
+
+@keyframes moveSkyline{
+0%{transform:translateX(0);}
+100%{transform:translateX(-50%);}
+}
+
+@keyframes colorCycle{
+0%{--primary-color:#ffcf40;}
+33%{--primary-color:#00e5ff;}
+66%{--primary-color:#e040fb;}
+100%{--primary-color:#ffcf40;}
+}
+:root{animation:colorCycle 20s infinite alternate;}
+
+header{
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,0.95);
+border-bottom:3px solid var(--primary-color);
+position:sticky;top:0;z-index:1000;
+backdrop-filter: blur(10px); /* Glassmorphism */
+transition: 0.4s;
+}
+
+h1{
+font-family:'Cinzel Decorative';
+color:var(--primary-color);
+letter-spacing:2px;
+text-shadow: 0 0 15px var(--primary-color), 2px 2px 0px rgba(0,0,0,0.5); 
+}
+
+.oval-profile{
+width:70px;height:95px;
+border:2px solid var(--primary-color);
+border-radius:50% / 40%;
+overflow:hidden;
+box-shadow:0 0 20px var(--primary-color);
+transition: transform 0.5s; /* Feature 10: Parallax-like hover */
+}
+.oval-profile:hover { transform: scale(1.1) rotate(5deg) brightness(1.2); }
+.oval-profile img{width:100%;height:100%;object-fit:cover;}
+
+section{padding:60px 10%; opacity: 0; transform: translateY(30px); transition: 1s;}
+section.active { opacity: 1; transform: translateY(0); }
+
+/* Feature 9: Fade-in Animation for boxes */
+.welcome-box, .about-section, .card {
+  animation: fadeIn 1.2s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.welcome-box{
+background:rgba(255,255,255,0.05); /* Feature 1: Glass */
+backdrop-filter: blur(5px);
+padding:40px;
+border-left:5px solid var(--primary-color);
+border-radius:15px;
+text-align:center;
+margin-top:30px;
+border-right: 1px solid rgba(255,255,255,0.1);
+position: relative; overflow: hidden;
+}
+
+/* Feature: Animated Corner */
+.welcome-box::after {
+    content: ''; position: absolute; top: -20px; right: -20px;
+    width: 50px; height: 50px; background: var(--primary-color);
+    transform: rotate(45deg);
+}
+
+.about-section{
+background:rgba(255,255,255,0.03);
+backdrop-filter: blur(8px);
+padding:40px;
+border-radius:15px;
+margin-top:40px;
+line-height:1.8;
+border: 1px solid rgba(255,255,255,0.1);
+box-shadow: inset 0 0 50px rgba(255,207,64,0.05);
+}
+
+.search-box{text-align:center;margin-top:40px;}
+#projectSearch{
+padding:18px 30px;
+width:100%;max-width:600px;
+border-radius:50px;
+border:2px solid var(--primary-color);
+background:rgba(0,0,0,0.8);
+color:white;
+outline:none;
+transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+font-size: 1rem;
+}
+#projectSearch:focus { box-shadow: 0 0 35px var(--primary-color); width: 80%; transform: scale(1.02); }
+
+.upload-area{text-align:center;margin-top:40px;}
+.btn-upload{
+background: linear-gradient(135deg, var(--primary-color), #f39c12);
+color:black;
+padding:15px 45px;
+border-radius:40px;
+font-weight:900;
+cursor:pointer;
+box-shadow:0 10px 30px rgba(255,207,64,0.4);
+transition: 0.4s;
+display: inline-block;
+text-transform: uppercase;
+letter-spacing: 2px;
+}
+.btn-upload:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 40px var(--primary-color); }
+#file-input{display:none;}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+gap:40px;
+padding:60px 10%;
+}
+
+.card{
+background:rgba(15,15,15,0.9);
+border-radius:25px;
+overflow:hidden;
+border: 1px solid rgba(255,255,255,0.08);
+transition:0.6s cubic-bezier(0.23, 1, 0.32, 1);
+position: relative;
+}
+.card:hover{
+transform:translateY(-15px) rotateY(10deg);
+border-color:var(--primary-color);
+box-shadow: -10px 20px 40px rgba(0,0,0,0.8), 0 0 20px rgba(255,207,64,0.2);
+}
+
+.card img,.card video{
+width:100%;
+height:280px;
+object-fit:cover;
+filter: grayscale(30%);
+transition: 0.5s;
+}
+.card:hover img { filter: grayscale(0%); transform: scale(1.1); }
+
+.book-cover{
+height:280px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+color:var(--primary-color);
+font-weight:bold;
+border-bottom: 2px solid var(--primary-color);
+}
+
+.card-body{padding:25px; background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.5));}
+.card-body h3{color:var(--primary-color);margin-bottom:12px; font-family:'Cinzel Decorative'; font-size: 1.4rem;}
+
+.description{
+font-size:14px;
+margin-top:10px;
+line-height:1.7;
+color: #ccc;
+}
+
+.btn-group{
+display:flex;
+gap:12px;
+margin-top:20px;
+}
+
+.btn-open{
+flex: 2;
+text-align:center;
+padding:10px;
+border:2px solid var(--primary-color);
+color:var(--primary-color);
+text-decoration:none;
+border-radius:12px;
+font-weight: 700;
+transition: 0.3s;
+text-transform: uppercase;
+font-size: 0.8rem;
+}
+.btn-open:hover { background: var(--primary-color); color: black; box-shadow: 0 0 15px var(--primary-color); }
+
+.btn-delete {
+flex: 1;
+background: rgba(255,77,77,0.1);
+border: 2px solid var(--danger);
+color: var(--danger);
+border-radius: 12px;
+cursor: pointer;
+font-weight: bold;
+transition: 0.3s;
+}
+.btn-delete:hover { background: var(--danger); color: white; }
+
+.contact-box{
+background:linear-gradient(to bottom, #050505, #000);
+padding:80px 10%;
+border-top:2px solid var(--primary-color);
+text-align:center;
+}
+
+/* Feature 3: Floating Action Button (Quick Contact) */
+.fab-contact {
+  position: fixed;
+  bottom: 30px; right: 30px;
+  background: var(--primary-color);
+  width: 65px; height: 65px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: black; font-weight: bold; font-size: 28px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  z-index: 2000; text-decoration: none;
+  animation: pulse 2s infinite;
+  transition: 0.4s;
+}
+.fab-contact:hover { transform: scale(1.2) rotate(360deg); }
+
+@keyframes pulse { 
+  0% { box-shadow: 0 0 0 0px rgba(255,207,64,0.7); }
+  100% { box-shadow: 0 0 0 25px rgba(255,207,64,0); }
+}
+
+.contact-box p{margin:15px 0; font-size: 1.2rem; color: #eee;}
+
+/* Google Maps Modern Engineering Style */
+.map-box{
+height:500px;
+border:3px solid #222;
+border-radius:30px;
+overflow:hidden;
+margin-top:40px;
+position: relative;
+box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+.map-overlay {
+    position: absolute; top: 20px; left: 20px;
+    background: rgba(0,0,0,0.8); padding: 15px;
+    border-left: 4px solid var(--primary-color);
+    z-index: 10; font-size: 0.8rem; pointer-events: none;
+    font-family: monospace; color: var(--accent-blue);
+}
+
+#loader {
+    font-family: 'Cinzel Decorative';
+    text-transform: uppercase;
+    animation: blink 1s infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+</style>
+</head>
+
+<body>
+
+<div id="scrollProgress"></div>
+<div class="blueprint-bg"></div>
+
+<a href="tel:0726930676" class="fab-contact">☏</a>
+
+<header id="mainHeader">
+<div style="display:flex;align-items:center;gap:15px;">
+<div class="oval-profile"><img src="https://i.ibb.co/3JQn6CR/your-photo.jpg"></div>
+<h1 style="cursor:default">Baraka Divin</h1>
+</div>
+<div style="text-align: right;">
+    <p style="font-size:12px; letter-spacing: 4px; color: var(--primary-color); font-weight: 900;">MODERN CIVIL ENGINEER</p>
+    <p id="projectCount" style="font-size: 10px; color: var(--accent-blue); margin-top: 5px;">SYSTEM ONLINE | PROJECTS: 0</p>
+</div>
+</header>
+
+<section class="reveal">
+<div class="welcome-box">
+<h2 style="color:var(--primary-color);font-family:'Cinzel Decorative'; margin-bottom: 20px; font-size: 2.5rem;">The Engineering Vault</h2>
+<p style="max-width: 800px; margin: 0 auto; font-size: 1.1rem; color: #ddd;">Welcome to my engineering space. This platform reflects real work, real effort, and real ambition. Every project here represents growth, discipline, and practical civil engineering skills applied in real life situations.</p>
+</div>
+
+<div class="about-section">
+<h2 style="color:var(--primary-color);font-family:'Cinzel Decorative'; margin-bottom: 20px;">Engineer IRUMVA BARAKA Divin</h2>
+<p>I am a passionate Civil Engineer focused on practical design, structural strength, and modern infrastructure solutions. I believe engineering is not just calculations — it is about shaping communities and creating structures that stand strong for generations.</p>
+
+<p style="margin-top:20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+Civil engineering plays a major role in shaping the world we live in. Roads, bridges, buildings, water systems and cities exist because of careful planning and structural knowledge. It improves safety, supports economic growth, and connects communities. Good engineering brings stability and development. It transforms ideas into strong foundations that support everyday life and future generations.
+</p>
+</div>
+</section>
+
+<div class="search-box">
+<input type="text" id="projectSearch" placeholder="🔍 Query Engineering Database..." onkeyup="filterData()">
+</div>
+
+<div class="upload-area">
+<label for="file-input" class="btn-upload">DEPLOY PROJECT DATA</label>
+<input type="file" id="file-input" accept="image/*,video/*,.pdf,.doc,.docx">
+<div id="loader" style="display:none;margin-top:20px;color:var(--primary-color); font-weight: bold; letter-spacing: 3px;">INITIALIZING UPLOAD...</div>
+</div>
+
+<div class="grid" id="projectGrid"></div>
+
+<section class="contact-box reveal" id="contact">
+<h3 style="color:var(--primary-color);font-family:'Cinzel Decorative'; font-size: 3rem; margin-bottom: 30px;">Get In Touch</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 50px;">
+    <div><p><strong>Voice</strong><br>0726930676</p></div>
+    <div><p><strong>WhatsApp</strong><br>0794974976</p></div>
+    <div><p><strong>Digital</strong><br>barakadivin41@gmail.com</p></div>
+    <div><p><strong>Base</strong><br>Huye District, Rwanda</p></div>
+</div>
+
+<div class="map-box">
+    <div class="map-overlay">
+        LAYER: INFRASTRUCTURE_BASE_MAP<br>
+        COORDS: -2.5967, 29.7395<br>
+        RENDER: GOOGLE_SATELLITE_HYBRID
+    </div>
+    <iframe 
+        width="100%" 
+        height="100%" 
+        frameborder="0" 
+        style="border:0; filter: contrast(1.2) saturate(1.1) brightness(0.9) grayscale(0.5);" 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15941.666993132712!2d29.729909249999996!3d-2.5977531!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19dcd9753e7f606d%3A0xc3910c2830230a1c!2sHuye!5e0!3m2!1sen!2srw!4v1700000000000!5m2!1sen!2srw" 
+        allowfullscreen="" 
+        loading="lazy">
+    </iframe>
+</div>
+</section>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-app.js";
+import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA7d-5kXBvUeYbwSCV6V5n75RNMb5Pqjgo",
+  authDomain: "baraka-vault.firebaseapp.com",
+  databaseURL: "https://baraka-vault-default-rtdb.firebaseio.com",
+  projectId: "baraka-vault",
+  storageBucket: "baraka-vault.firebasestorage.app",
+  messagingSenderId: "144894665534",
+  appId: "1:144894665534:web:4b2e6f4dccc078c293826f",
+  measurementId: "G-WM70F6N9S9"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const projectsRef = ref(db, 'projects');
+
+const cloudName="ddomnjrly";
+const uploadPreset="ml_default";
+const fileInput=document.getElementById('file-input');
+const grid=document.getElementById('projectGrid');
+const loader=document.getElementById('loader');
+
+let barakaVault = [];
+
+// Scroll Logic
+window.onscroll = function() {
+  let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  let scrolled = (winScroll / height) * 100;
+  document.getElementById("scrollProgress").style.width = scrolled + "%";
+  
+  let header = document.getElementById("mainHeader");
+  if (winScroll > 100) { header.style.padding = "10px 8%"; header.style.background = "rgba(0,0,0,0.98)"; }
+  else { header.style.padding = "20px 8%"; header.style.background = "rgba(0,0,0,0.95)"; }
+
+  document.querySelectorAll('section').forEach(sec => {
+      let top = window.scrollY;
+      let offset = sec.offsetTop - 500;
+      if (top >= offset) { sec.classList.add('active'); }
+  });
+};
+
+onValue(projectsRef, (snapshot) => {
+    const data = snapshot.val();
+    barakaVault = [];
+    for (let id in data) {
+        barakaVault.push({ fbId: id, ...data[id] });
+    }
+    render();
+});
+
+fileInput.addEventListener('change', async (e) => {
+    // SECURITY: Enter Password before uploading
+    const pass = prompt("ENTER ENGINEER ACCESS CODE TO DEPLOY DATA:");
+    if(pass !== "Baraka2026") { 
+        alert("ACCESS DENIED: Unauthorized upload attempt.");
+        fileInput.value = ""; 
+        return; 
+    }
+
+    const file = e.target.files[0];
+    if(!file) return;
+
+    let description = prompt("Technical Description for this Project:");
+    if(!description) description = "Standard technical documentation provided.";
+
+    loader.style.display = 'block';
+
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('upload_preset', uploadPreset);
+
+    try {
+        const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/upload`, {
+            method: 'POST',
+            body: formData
+        });
+        const data = await response.json();
+
+        if(data.secure_url) {
+            await push(projectsRef, {
+                id: Date.now(),
+                url: data.secure_url,
+                name: file.name,
+                type: data.resource_type,
+                format: data.format || 'pdf',
+                description: description
+            });
+            alert("SUCCESS: Project is now Live!");
+        }
+    } catch(err) { alert("Connection Lost. Check Network."); }
+    finally { loader.style.display = 'none'; }
+});
+
+window.deleteItem = function(fbId) {
+    // SECURITY: Enter Password before deleting
+    const pass = prompt("ENTER ADMIN PASSWORD TO PURGE DATA:");
+    if(pass === "Baraka2026") {
+        if(confirm("PERMANENTLY REMOVE THIS PROJECT DATA?")) {
+            const itemRef = ref(db, `projects/${fbId}`);
+            remove(itemRef);
+            alert("Data Purged Successfully.");
+        }
+    } else {
+        alert("UNAUTHORIZED: Access Denied.");
+    }
+};
+
+window.filterData = function() {
+    let val = document.getElementById('projectSearch').value.toLowerCase();
+    let cards = document.getElementsByClassName('card');
+    for(let c of cards) {
+        let t = c.querySelector('h3').innerText.toLowerCase();
+        c.style.display = t.includes(val) ? "block" : "none";
+    }
+};
+
+function render() {
+    grid.innerHTML = "";
+    document.getElementById('projectCount').innerText = `SYSTEM ONLINE | PROJECTS: ${barakaVault.length}`;
+    barakaVault.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        let visual = '';
+        if(item.format === 'pdf' || item.type === 'raw') {
+            visual = `<div class="book-cover">
+                <div style="font-size: 3rem; margin-bottom:10px;">📄</div>
+                ENGINEERING DOCUMENT
+            </div>`;
+        } else if(item.type === 'video') {
+            visual = `<video src="${item.url}" controls></video>`;
+        } else {
+            visual = `<img src="${item.url}">`;
+        }
+
+        const viewerUrl = (item.format === 'pdf') ?
+            `https://docs.google.com/viewer?url=${encodeURIComponent(item.url)}&embedded=true` :
+            item.url;
+
+        card.innerHTML = `
+            ${visual}
+            <div class="card-body">
+                <h3>${item.name}</h3>
+                <p class="description">${item.description}</p>
+                <div class="btn-group">
+                    <a href="${viewerUrl}" target="_blank" class="btn-open">ANALYZE DATA</a>
+                    <button onclick="deleteItem('${item.fbId}')" class="btn-delete">PURGE</button>
+                </div>
+            </div>
+        `;
+        grid.prepend(card);
+    });
+}
+
+document.querySelector('section').classList.add('active');
+</script>
+
+</body>
+</html>
